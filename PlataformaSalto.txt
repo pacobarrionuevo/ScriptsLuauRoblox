@@ -1,0 +1,11 @@
+local bloque = script.Parent
+
+bloque.Touched:Connect(function(hit)
+	local human = hit.Parent:FindFirstChild("Humanoid")
+
+	if human then
+		human.UseJumpPower = true
+		human.JumpPower = 100
+		-- Salto Normal = 50
+	end
+end)
