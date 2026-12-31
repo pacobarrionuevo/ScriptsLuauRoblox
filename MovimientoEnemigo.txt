@@ -1,0 +1,37 @@
+local rig = script.Parent
+local humanoide = rig:WaitForChild("Humanoid")
+local raiz = rig:WaitForChild("HumanoidRootPart")
+
+local distanciaMaxima = 80 -- Hasta qué distancia detecta al jugador (en studs)
+local velocidadNormal = 16
+
+humanoide.WalkSpeed = velocidadNormal
+
+local function buscarJugadorMasCercano()
+	local masCerca = nil
+	local menorDistancia = distanciaMaxima
+
+	for _, objeto in ipairs(workspace:GetChildren()) do
+		if objeto ~= rig then
+			local hum = objeto:FindFirstChild("Humanoid")
+			local hrp = objeto:FindFirstChild("HumanoidRootPart")
+			if hum and hrp and hum.Health > 0 then
+				local distancia = (hrp.Position - raiz.Position).Magnitude
+				if distancia < menorDistancia then
+					menorDistancia = distancia
+					masCerca = hrp
+				end
+			end
+		end
+	end
+
+	return masCerca
+end
+
+while true do
+	local objetivo = buscarJugadorMasCercano()
+	if objetivo then
+		humanoide:MoveTo(objetivo.Position)
+	end
+	task.wait(0.25)
+end
