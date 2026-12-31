@@ -1,0 +1,43 @@
+local TweenService = game:GetService("TweenService")
+
+local bloque = script.Parent
+local alturaSubida = 20
+local tiempoMovimiento = 2
+local esperaArriba = 2
+
+local origen = bloque.Position
+local rotacionInicial = bloque.CFrame.Rotation
+local ocupada = false
+
+local infoMovimiento = TweenInfo.new(
+	tiempoMovimiento,
+	Enum.EasingStyle.Sine,
+	Enum.EasingDirection.InOut
+)
+
+bloque.Touched:Connect(function(hit)
+	if ocupada then return end
+
+	local personaje = hit.Parent
+	local humanoide = personaje and personaje:FindFirstChildOfClass("Humanoid")
+	local raiz = personaje and personaje:FindFirstChild("HumanoidRootPart")
+	if not (humanoide and raiz) then return end
+
+	ocupada = true
+	task.wait(0.5)
+
+	local cframeArriba = CFrame.new(origen + Vector3.new(0, alturaSubida, 0)) * rotacionInicial
+	local tweenSubir = TweenService:Create(bloque, infoMovimiento, { CFrame = cframeArriba })
+	tweenSubir:Play()
+	tweenSubir.Completed:Wait()
+
+	task.wait(esperaArriba)
+
+	local cframeInicial = CFrame.new(origen) * rotacionInicial
+	local tweenBajar = TweenService:Create(bloque, infoMovimiento, { CFrame = cframeInicial })
+	tweenBajar:Play()
+	tweenBajar.Completed:Wait()
+
+	task.wait(1)
+	ocupada = false
+end)
