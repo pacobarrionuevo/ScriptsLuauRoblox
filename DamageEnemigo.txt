@@ -1,0 +1,22 @@
+local rig = script.Parent
+local dano = 20 
+local enEspera = {}
+
+for _, parte in ipairs(rig:GetDescendants()) do
+	if parte:IsA("BasePart") then
+		parte.Touched:Connect(function(hit)
+			local personaje = hit.Parent
+			if not personaje or personaje == rig then
+				return
+			end
+
+			local humanoide = personaje:FindFirstChildOfClass("Humanoid")
+			if humanoide and humanoide.Health > 0 and not enEspera[personaje] then
+				enEspera[personaje] = true
+				humanoide:TakeDamage(dano)
+				task.wait(1) -- Espera 1 segundo antes de poder volver a golpear a ese jugador
+				enEspera[personaje] = nil
+			end
+		end)
+	end
+end

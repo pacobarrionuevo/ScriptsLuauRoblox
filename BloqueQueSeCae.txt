@@ -1,0 +1,14 @@
+local bloque = script.Parent
+
+bloque.Touched:Connect(function(hit)
+	local human = hit.Parent:FindFirstChild("Humanoid")
+
+	if human and bloque.CanCollide then
+		bloque.Transparency = 1
+		bloque.CanCollide = false
+		wait(3)
+		bloque.Transparency = 0
+		bloque.CanCollide = true	
+	end
+
+end)
